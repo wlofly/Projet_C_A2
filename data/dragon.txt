@@ -1,0 +1,12 @@
+# 🐉🐉🐉🐉🐲🐲🐲
+nom Dragon
+stats 120 55 40 30
+power Griffe attaque 40 
+power Souffle attaque 55
+power Regeneration soin 35
+power Rugissement boost 0
+# shapes
+rect 55 95 90 70 150 30 30
+circle 100 70 32 190 45 40
+circle 88 62 5 255 230 0
+line 60 140 20 175 150 30 30

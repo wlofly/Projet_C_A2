@@ -1,0 +1,20 @@
+# 🧝🧝🧝🏹🌿
+nom Elfe
+stats 85 45 25 70
+power Fleche attaque 38
+power Poison poison 8
+power Soin soin 30
+power Concentration boost 0
+# shapes
+rect 75 100 50 70 40 130 60
+circle 100 70 25 240 200 170
+rect 78 44 44 12 230 210 90
+line 76 64 58 54 240 200 170
+line 124 64 142 54 240 200 170
+circle 92 68 3 30 90 200
+circle 108 68 3 30 90 200
+line 90 170 90 200 90 60 30
+line 110 170 110 200 90 60 30
+line 140 80 140 170 120 80 40
+line 140 80 125 125 220 220 220
+line 140 170 125 125 220 220 220
