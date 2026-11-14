@@ -4,3 +4,4 @@ dist/
 !.gitattributes
 !.github/
 game.save
+*.zip
