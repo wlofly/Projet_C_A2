@@ -34,21 +34,21 @@ void print_monster(const Monster *m)
 
         switch (m->abilities[i].effect)
         {
-            case ATTACK:
-                printf("attaque");
-                break;
-            case HEAL:
-                printf("soin");
-                break;
-            case POISON:
-                printf("poison");
-                break;
-            case BOOST:
-                printf("boost");
-                break;
-            default:
-                printf("effet inconnu");
-                break;
+        case ATTACK:
+            printf("attaque");
+            break;
+        case HEAL:
+            printf("soin");
+            break;
+        case POISON:
+            printf("poison");
+            break;
+        case BOOST:
+            printf("boost");
+            break;
+        default:
+            printf("effet inconnu");
+            break;
         }
 
         printf(" (%d)\n", m->abilities[i].power);
@@ -84,7 +84,7 @@ int load_monster(const char *path, Monster *m)
 
         if (strcmp(word, "nom") == 0)
         {
-            if (sscanf(line, "nom %31s", m->name) != 1)
+            if (sscanf(line, "nom %31[^\n]", m->name) != 1)
             {
                 printf("Erreur : %s ligne %d : nom mal ecrit\n", path, line_num);
                 fclose(f);
@@ -175,12 +175,11 @@ int load_monster(const char *path, Monster *m)
         fclose(f);
         return 0;
     }
-
     fclose(f);
     return 1;
 }
 
-Monster *load_all(const char *list, int *count)
+Monster *load_all_monsters(const char *list, int *count)
 {
     FILE *f = fopen(list, "r");
     if (f == NULL)

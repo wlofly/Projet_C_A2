@@ -1,12 +1,50 @@
 # 🐉🐉🐉🐉🐲🐲🐲
-nom Dragon
+nom Dragon super menacant
 stats 120 55 40 30
-power Griffe attaque 40 
+power Griffe attaque 40
 power Souffle attaque 55
 power Regeneration soin 35
 power Rugissement boost 0
-# shapes
-rect 55 95 90 70 150 30 30
-circle 100 70 32 190 45 40
-circle 88 62 5 255 230 0
-line 60 140 20 175 150 30 30
+# shapes (dessinees dans l'ordre : fond -> avant, zone ~200x200, tete a droite)
+# queue
+circle 52 142 16 170 35 30
+circle 36 152 12 170 35 30
+circle 24 156 9 150 28 25
+circle 12 150 6 120 20 20
+# ailes (membrane puis os)
+circle 98 64 38 120 25 70
+line 95 104 56 36 170 35 30
+line 95 104 98 14 170 35 30
+line 95 104 140 34 170 35 30
+# patte arriere lointaine
+rect 100 150 16 42 120 20 20
+# corps + ventre
+rect 62 100 88 60 170 35 30
+circle 68 132 30 170 35 30
+circle 148 128 30 170 35 30
+rect 80 146 66 14 235 195 110
+# patte arriere (cuisse, jambe, pied)
+circle 76 148 20 150 28 25
+rect 68 160 18 26 150 28 25
+rect 62 184 32 8 150 28 25
+# patte avant
+rect 138 150 16 36 150 28 25
+rect 134 184 28 8 150 28 25
+# cou
+circle 152 100 20 170 35 30
+circle 158 78 17 170 35 30
+# tete : crane, museau, machoire
+circle 160 56 22 170 35 30
+rect 170 50 28 18 170 35 30
+rect 172 67 24 7 120 20 20
+# cornes
+line 148 40 122 12 240 230 200
+line 158 36 146 8 240 230 200
+# oeil (iris + pupille)
+circle 166 49 5 255 230 0
+circle 168 49 2 0 0 0
+# narine
+circle 194 55 2 60 10 10
+# dents
+line 184 68 186 73 255 255 255
+line 192 68 194 73 255 255 255

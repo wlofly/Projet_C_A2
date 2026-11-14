@@ -46,12 +46,13 @@ typedef struct
     Monster player;
     Monster opponent;
     char messages[NUM_MESSAGES][MSG_SIZE]; /* messages[0] = most recent */
+    int messagei;
     int turn;
     int finished; // 0 = ongoing, 1 = over
     int winner;   // 1 = player, 2 = opponent
 
-    int ai_level;        /* 0 easy, 1 normal, 2 hard (phase 3) */
-    int player_damage;   /* end-of-game statistics (phase 3) */
+    int ai_level;      /* 0 easy, 1 normal, 2 hard (phase 3) */
+    int player_damage; /* end-of-game statistics (phase 3) */
     int opponent_damage;
 } Game;
 
@@ -68,7 +69,7 @@ void new_game(Game *g, const Monster *player, const Monster *opponent);
 Monster test_monster(void);
 void print_monster(const Monster *m);
 int load_monster(const char *path, Monster *m);
-Monster *load_all(const char *list, int *count);
+Monster *load_all_monsters(const char *list, int *count);
 int save_game(const Game *g, const char *path);
 int load_game(Game *g, const char *path);
 #endif

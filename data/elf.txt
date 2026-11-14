@@ -1,5 +1,5 @@
 # 🧝🧝🧝🏹🌿
-nom Elfe
+nom Elfe de la nature
 stats 85 45 25 70
 power Fleche attaque 38
 power Poison poison 8
