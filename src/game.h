@@ -64,6 +64,7 @@ void end_of_turn(Game *g, Monster *m);
 int ai_choice(const Monster *ai, const Monster *opponent);
 void play_turn(Game *g, int player_choice);
 void new_game(Game *g, const Monster *player, const Monster *opponent);
+int ai_decide(const Game *g);
 
 // files.c
 Monster test_monster(void);
