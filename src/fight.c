@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <limits.h>
 #include "game.h"
 
 #define RANDOM_MIN 85
@@ -8,6 +9,9 @@
 #define EFFECT_TURNS 3
 #define HEAL_THRESHOLD 30
 #define POISON_PCT 10
+#define NUM_EFFECTS 4
+
+typedef void (*EffectFn)(Game *g, Monster *caster, Monster *target, const Ability *a);
 
 int fight_remove_hp(Monster *m, int n)
 {
@@ -16,6 +20,16 @@ int fight_remove_hp(Monster *m, int n)
     m->hp = m->hp - n;
     return n;
 }
+
+static void add_damage_stat(Game *g, const Monster *dealer, int amount)
+{
+    if (dealer == &g->player)
+        g->player_damage += amount;
+    else
+        g->opponent_damage += amount;
+}
+
+
 
 int fight_check_end(Game *g)
 {
@@ -67,11 +81,53 @@ void add_message(Game *g, const char *text)
     g->messages[0][MSG_SIZE - 1] = '\0';
 }
 
-void use_ability(Game *g, Monster *caster, Monster *target, int index)
+static void effect_attack(Game *g, Monster *caster, Monster *target, const Ability *a)
 {
     char msg[MSG_SIZE];
-    Ability *a;
-    int value;
+    int value = fight_remove_hp(target, compute_damage(caster, target, a->power));
+
+    add_damage_stat(g, caster, value);
+    snprintf(msg, sizeof(msg), "%s utilise %s : %d degats", caster->name, a->name, value);
+    add_message(g, msg);
+}
+
+static void effect_heal(Game *g, Monster *caster, Monster *target, const Ability *a)
+{
+    char msg[MSG_SIZE];
+    int value = a->power;
+
+    (void)target;
+    if (caster->hp + value > caster->max_hp)
+        value = caster->max_hp - caster->hp;
+    caster->hp = caster->hp + value;
+    snprintf(msg, sizeof(msg), "%s utilise %s : +%d PV", caster->name, a->name, value);
+    add_message(g, msg);
+}
+
+static void effect_poison(Game *g, Monster *caster, Monster *target, const Ability *a)
+{
+    char msg[MSG_SIZE];
+
+    target->poison_turns = EFFECT_TURNS;
+    snprintf(msg, sizeof(msg), "%s utilise %s : poison 3 tours", caster->name, a->name);
+    add_message(g, msg);
+}
+
+static void effect_boost(Game *g, Monster *caster, Monster *target, const Ability *a)
+{
+    char msg[MSG_SIZE];
+
+    (void)target;
+    caster->boost_turns = EFFECT_TURNS;
+    snprintf(msg, sizeof(msg), "%s utilise %s : attaque +50%%", caster->name, a->name);
+    add_message(g, msg);
+}
+
+static const EffectFn effects[NUM_EFFECTS] = {effect_attack, effect_heal, effect_poison, effect_boost};
+
+void use_ability(Game *g, Monster *caster, Monster *target, int index)
+{
+    const Ability *a;
 
     if (index < 0 || index >= caster->num_abilities)
     {
@@ -80,36 +136,12 @@ void use_ability(Game *g, Monster *caster, Monster *target, int index)
     }
     a = &caster->abilities[index];
 
-    switch (a->effect)
+    if ((int)a->effect < 0 || (int)a->effect >= NUM_EFFECTS)
     {
-    case ATTACK:
-        value = fight_remove_hp(target, compute_damage(caster, target, a->power));
-        snprintf(msg, sizeof(msg), "%s utilise %s : %d degats", caster->name, a->name, value);
-        break;
-
-    case HEAL:
-        value = a->power;
-        if (caster->hp + value > caster->max_hp)
-            value = caster->max_hp - caster->hp;
-        caster->hp = caster->hp + value;
-        snprintf(msg, sizeof(msg), "%s utilise %s : +%d PV", caster->name, a->name, value);
-        break;
-
-    case POISON:
-        target->poison_turns = EFFECT_TURNS;
-        snprintf(msg, sizeof(msg), "%s utilise %s : poison 3 tours", caster->name, a->name);
-        break;
-
-    case BOOST:
-        caster->boost_turns = EFFECT_TURNS;
-        snprintf(msg, sizeof(msg), "%s utilise %s : attaque +50%%", caster->name, a->name);
-        break;
-
-    default:
-        snprintf(msg, sizeof(msg), "%s : effet inconnu", a->name);
-        break;
+        add_message(g, "Effet inconnu.");
+        return;
     }
-    add_message(g, msg);
+    effects[a->effect](g, caster, target, a);
 }
 
 void end_of_turn(Game *g, Monster *m)
@@ -123,6 +155,11 @@ void end_of_turn(Game *g, Monster *m)
         if (loss < 1)
             loss = 1;
         loss = fight_remove_hp(m, loss);
+        if (m == &g->player)
+            g->opponent_damage += loss;
+        else{
+            g->player_damage += loss;}
+            snprintf(msg, sizeof(msg), "%s perd %d PV (poison)", m->name, loss);
         snprintf(msg, sizeof(msg), "%s perd %d PV (poison)", m->name, loss);
         add_message(g, msg);
 
@@ -193,6 +230,48 @@ int ai_choice(const Monster *ai, const Monster *opponent)
     return 0;
 }
 
+
+static int ai_random(const Monster *ai)
+{
+    if (ai->num_abilities <= 0)
+        return 0;
+    return rand() % ai->num_abilities;
+}
+
+static int ai_hard(const Game *g)
+{
+    int i, score;
+    int best = 0, best_score = INT_MIN;
+
+    for (i = 0; i < g->opponent.num_abilities; i++)
+    {
+        Game trial = *g;
+        use_ability(&trial, &trial.opponent, &trial.player, i);
+        score = trial.opponent.hp - trial.player.hp;
+        if (score > best_score)
+        {
+            best_score = score;
+            best = i;
+        }
+    }
+    return best;
+}
+
+int ai_decide(const Game *g)
+{
+    switch (g->ai_level)
+    {
+    case 0:
+        return ai_random(&g->opponent);
+    case 2:
+        return ai_hard(g);
+    default:
+        return ai_choice(&g->opponent, &g->player);
+    }
+}
+
+
+
 void new_game(Game *g, const Monster *player, const Monster *opponent)
 {
     int i;
@@ -235,7 +314,7 @@ void play_turn(Game *g, int player_choice)
         return;
     }
 
-    ai_pick = ai_choice(&g->opponent, &g->player);
+    ai_pick = ai_decide(g);
 
     if (g->player.speed != g->opponent.speed)
         player_first = g->player.speed > g->opponent.speed;
