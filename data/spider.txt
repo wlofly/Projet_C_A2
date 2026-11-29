@@ -1,0 +1,44 @@
+# 🕷️🕷️🕸️
+nom Araignee
+stats 90 52 46 60
+power Crochets attaque 45
+power Venin poison 0
+power Cocon soin 8
+power Toile boost 0
+# shapes (dessinees dans l'ordre : fond -> avant, zone ~200x200, tete a droite)
+# pattes arriere-plan
+line 124 124 182 86 25 20 30
+line 182 86 194 186 25 20 30
+line 118 122 156 70 25 20 30
+line 156 70 168 186 25 20 30
+line 108 122 36 78 25 20 30
+line 36 78 12 186 25 20 30
+# abdomen + motif
+circle 62 120 38 45 40 55
+circle 54 104 9 200 30 40
+circle 54 120 6 200 30 40
+# thorax + tete
+circle 118 130 22 60 55 72
+circle 142 136 13 60 55 72
+# pattes avant-plan (traits doubles)
+line 128 126 172 74 60 55 72
+line 129 126 173 74 60 55 72
+line 172 74 186 188 60 55 72
+line 173 74 187 188 60 55 72
+line 122 124 140 58 60 55 72
+line 123 124 141 58 60 55 72
+line 140 58 152 188 60 55 72
+line 141 58 153 188 60 55 72
+line 112 124 96 54 60 55 72
+line 113 124 97 54 60 55 72
+line 96 54 84 188 60 55 72
+line 97 54 85 188 60 55 72
+line 106 126 44 62 60 55 72
+line 107 126 45 62 60 55 72
+line 44 62 24 188 60 55 72
+line 45 62 25 188 60 55 72
+# yeux
+circle 144 130 3 255 40 40
+circle 151 134 2 255 40 40
+# crochet
+line 150 144 156 154 230 230 230

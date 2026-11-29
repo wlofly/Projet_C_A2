@@ -1,10 +1,10 @@
-# 🐉🐉🐉🐉🐲🐲🐲
-nom Dragon super menacant
-stats 120 55 40 30
-power Griffe attaque 40
-power Souffle attaque 55
-power Regeneration soin 35
-power Rugissement boost 0
+# 🐉🐉🐉🔥
+nom Dragon
+stats 114 50 43 30
+power Griffe attaque 36
+power Souffle attaque 44
+power Regeneration soin 8
+power Rage boost 0
 # shapes (dessinees dans l'ordre : fond -> avant, zone ~200x200, tete a droite)
 # queue
 circle 52 142 16 170 35 30

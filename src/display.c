@@ -1,5 +1,7 @@
 #include "display.h"
 #include <stdio.h>
+int mouse_x = 0, mouse_y = 0;
+int shown_player_hp = 0, shown_opponent_hp = 0;
 SDL_Surface *openWindow(char *windowTitle)
 {
     if (SDL_Init(SDL_INIT_VIDEO) < 0)
@@ -18,7 +20,93 @@ SDL_Surface *openWindow(char *windowTitle)
     return s;
 }
 
-void drawMonster(SDL_Surface *screen, const Monster *m, int x, int y, int flip)
+void resetShownHP()
+{
+    shown_player_hp = 0;
+    shown_opponent_hp = 0;
+}
+
+int canInteract(const Game *g)
+{
+    return shown_opponent_hp == g->opponent.hp && shown_player_hp == g->player.hp;
+}
+
+void mouseMoved(const SDL_Event *ev)
+{
+    if (ev->type != SDL_MOUSEMOTION)
+        return;
+    mouse_x = ev->motion.x;
+    mouse_y = ev->motion.y;
+}
+
+void drawMenu(SDL_Surface *screen, int ai_level)
+{
+    char *levels[3] = {"Facile", "Normal", "Difficile"};
+    char labels[3][40];
+    sprintf(labels[0], "Jouer");
+    sprintf(labels[1], "Difficulte : %s", levels[ai_level]);
+    sprintf(labels[2], "Quitter");
+
+    SDL_FillRect(screen, NULL, BACKGROUND_COLOR);
+    char *title = "FIGHT OR LEAVE";
+    stringRGBA(screen, (WIDTH / 2 - strlen(title) * 4), 150, title, 255, 255, 255, 255);
+    for (int i = 0; i < 3; ++i)
+    {
+        int by = MENU_Y + i * (MENU_HEIGHT + MENU_PADDING);
+        Uint32 color = BUTTON_COLOR;
+        if (mouse_x >= MENU_X && mouse_x < MENU_X + MENU_WIDTH && mouse_y >= by && mouse_y < by + MENU_HEIGHT)
+            color = BUTTON_HOVER_COLOR;
+        SDL_Rect button = {.x = MENU_X, .y = by, .w = MENU_WIDTH, .h = MENU_HEIGHT};
+        SDL_FillRect(screen, &button, color);
+        stringRGBA(screen, (WIDTH / 2 - strlen(labels[i]) * 4), by + MENU_HEIGHT / 2 - 4, labels[i], 255, 255, 255, 255);
+    }
+}
+int menuClicked(const SDL_Event *ev)
+{
+    if (ev->type != SDL_MOUSEBUTTONUP || ev->button.button != SDL_BUTTON_LEFT)
+        return -1;
+    for (int i = 0; i < 3; ++i)
+    {
+        int by = MENU_Y + i * (MENU_HEIGHT + MENU_PADDING);
+        if (ev->button.x >= MENU_X && ev->button.x < MENU_X + MENU_WIDTH && ev->button.y >= by && ev->button.y < by + MENU_HEIGHT)
+            return i;
+    }
+    return -1;
+}
+
+void drawMonsterChoice(SDL_Surface *screen, const Monster *monsters, int count)
+{
+    SDL_FillRect(screen, NULL, BACKGROUND_COLOR);
+    char *title = "Choisissez votre monstre";
+    stringRGBA(screen, (WIDTH / 2 - strlen(title) * 4), 40, title, 255, 255, 255, 255);
+    for (int i = 0; i < count; ++i)
+    {
+        int cx = CHOICE_X + (i % 3) * (CHOICE_WIDTH + CHOICE_PADDING);
+        int cy = CHOICE_Y + (i / 3) * (CHOICE_HEIGHT + CHOICE_PADDING);
+        Uint32 color = BUTTON_COLOR;
+        if (mouse_x >= cx && mouse_x < cx + CHOICE_WIDTH && mouse_y >= cy && mouse_y < cy + CHOICE_HEIGHT)
+            color = BUTTON_HOVER_COLOR;
+        SDL_Rect cell = {.x = cx, .y = cy, .w = CHOICE_WIDTH, .h = CHOICE_HEIGHT};
+        SDL_FillRect(screen, &cell, color);
+        drawMonster(screen, &monsters[i], cx + CHOICE_WIDTH / 2 - 50, cy + 5, 0, 50);
+        stringRGBA(screen, (cx + CHOICE_WIDTH / 2 - strlen(monsters[i].name) * 4), cy + CHOICE_HEIGHT - 15, monsters[i].name, 255, 255, 255, 255);
+    }
+}
+int monsterClicked(const SDL_Event *ev, int count)
+{
+    if (ev->type != SDL_MOUSEBUTTONUP || ev->button.button != SDL_BUTTON_LEFT)
+        return -1;
+    for (int i = 0; i < count; ++i)
+    {
+        int cx = CHOICE_X + (i % 3) * (CHOICE_WIDTH + CHOICE_PADDING);
+        int cy = CHOICE_Y + (i / 3) * (CHOICE_HEIGHT + CHOICE_PADDING);
+        if (ev->button.x >= cx && ev->button.x < cx + CHOICE_WIDTH && ev->button.y >= cy && ev->button.y < cy + CHOICE_HEIGHT)
+            return i;
+    }
+    return -1;
+}
+
+void drawMonster(SDL_Surface *screen, const Monster *m, int x, int y, int flip, int size)
 {
     for (int i = 0; i < m->num_shapes; ++i)
     {
@@ -28,14 +116,14 @@ void drawMonster(SDL_Surface *screen, const Monster *m, int x, int y, int flip)
         case 'c':
         {
             int cx = flip ? SPRITE_WIDTH - s->x : s->x;
-            filledCircleRGBA(screen, x + cx, y + s->y, s->a, s->red, s->green, s->blue, 255);
+            filledCircleRGBA(screen, x + cx * size / 100, y + s->y * size / 100, s->a * size / 100, s->red, s->green, s->blue, 255);
             break;
         }
 
         case 'r':
         {
             int rx = flip ? SPRITE_WIDTH - s->x - s->a : s->x;
-            SDL_Rect rect = {.h = s->b, .w = s->a, .x = x + rx, .y = y + s->y};
+            SDL_Rect rect = {.h = s->b * size / 100, .w = s->a * size / 100, .x = x + rx * size / 100, .y = y + s->y * size / 100};
             SDL_FillRect(screen, &rect, SDL_MapRGB(screen->format, s->red, s->green, s->blue));
             break;
         }
@@ -44,7 +132,7 @@ void drawMonster(SDL_Surface *screen, const Monster *m, int x, int y, int flip)
         {
             int x1 = flip ? SPRITE_WIDTH - s->x : s->x;
             int x2 = flip ? SPRITE_WIDTH - s->a : s->a;
-            lineRGBA(screen, x + x1, y + s->y, x + x2, y + s->b, s->red, s->green, s->blue, 255);
+            lineRGBA(screen, x + x1 * size / 100, y + s->y * size / 100, x + x2 * size / 100, y + s->b * size / 100, s->red, s->green, s->blue, 255);
             break;
         }
 
@@ -65,7 +153,7 @@ void drawHealthBar(SDL_Surface *screen, int x, int y, int hp, int max_hp)
     stringRGBA(screen, x, y - 10, hps, 255, 255, 255, 255);
 }
 
-void drawButtons(SDL_Surface *screen, const Monster *m)
+void drawButtons(SDL_Surface *screen, const Monster *m, const Game *g)
 {
     SDL_Rect background = {.x = BUTTON_X, .y = BUTTON_Y, .w = BUTTON_WIDTH * 2 + BUTTON_PADDING * 3, .h = BUTTON_HEIGHT * 2 + BUTTON_PADDING * 3};
     SDL_FillRect(screen, &background, SDL_MapRGB(screen->format, 100, 100, 100));
@@ -74,7 +162,10 @@ void drawButtons(SDL_Surface *screen, const Monster *m)
         int bx = BUTTON_X + BUTTON_PADDING + (i % 2) * (BUTTON_WIDTH + BUTTON_PADDING);
         int by = BUTTON_Y + BUTTON_PADDING + (i / 2) * (BUTTON_HEIGHT + BUTTON_PADDING);
         SDL_Rect foreground = {.x = bx, .y = by, .w = BUTTON_WIDTH, .h = BUTTON_HEIGHT};
-        SDL_FillRect(screen, &foreground, SDL_MapRGB(screen->format, 130, 130, 130));
+        Uint32 button_color = BUTTON_COLOR;
+        if (canInteract(g) && i < m->num_abilities && mouse_x >= bx && mouse_x < bx + BUTTON_WIDTH && mouse_y >= by && mouse_y < by + BUTTON_HEIGHT)
+            button_color = BUTTON_HOVER_COLOR;
+        SDL_FillRect(screen, &foreground, button_color);
         if (i < m->num_abilities)
         {
             Uint32 color;
@@ -129,29 +220,64 @@ void drawMessages(SDL_Surface *screen, const Game *g)
 }
 void drawGame(SDL_Surface *screen, const Game *g)
 {
-    SDL_FillRect(screen, NULL, BACKGROUND_COLOR);
-    drawMonster(screen, &g->opponent, 600, 60, 1);
-    stringRGBA(screen, 350, 75, g->opponent.name, 255, 255, 255, 255);
-    drawHealthBar(screen, 350, 100, g->opponent.hp, g->opponent.max_hp);
-
-    drawMonster(screen, &g->player, 40, 250, 0);
-    stringRGBA(screen, 300, 375, g->player.name, 255, 255, 255, 255);
-    drawHealthBar(screen, 300, 400, g->player.hp, g->player.max_hp);
-    drawMessages(screen, g);
-    drawButtons(screen, &g->player);
-    if (g->finished)
+    if (shown_opponent_hp > g->opponent.max_hp)
     {
-        SDL_Surface *ov = SDL_CreateRGBSurface(SDL_HWSURFACE, screen->w, screen->h, 32,
-                                               0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000);
-        SDL_FillRect(ov, NULL, FIGHT_OVER_OVERLAY_COLOR);
-
-        SDL_BlitSurface(ov, NULL, screen, NULL);
-        char *fight_over = g->winner == 1 ? "Victoire pour le joueur!" : "Malheureuse defaite";
-        stringRGBA(screen, (WIDTH / 2 - strlen(fight_over) * 4), HEIGHT / 2 + 4, fight_over, 255, 79, 79, 255);
+        shown_opponent_hp = g->opponent.hp;
     }
+    else if (shown_opponent_hp > g->opponent.hp)
+        shown_opponent_hp--;
+    else if (shown_opponent_hp < g->opponent.hp)
+        shown_opponent_hp++;
+
+    if (shown_player_hp > g->player.max_hp)
+    {
+        shown_player_hp = g->player.hp;
+    }
+    else if (shown_player_hp > g->player.hp)
+        shown_player_hp--;
+    else if (shown_player_hp < g->player.hp)
+        shown_player_hp++;
+    SDL_FillRect(screen, NULL, BACKGROUND_COLOR);
+    drawMonster(screen, &g->opponent, 600, 60, 1, 100);
+    stringRGBA(screen, 350, 75, g->opponent.name, 255, 255, 255, 255);
+    drawHealthBar(screen, 350, 100, shown_opponent_hp, g->opponent.max_hp);
+
+    drawMonster(screen, &g->player, 40, 250, 0, 100);
+    stringRGBA(screen, 300, 375, g->player.name, 255, 255, 255, 255);
+    drawHealthBar(screen, 300, 400, shown_player_hp, g->player.max_hp);
+    drawMessages(screen, g);
+    drawButtons(screen, &g->player, g);
 }
 void drawEndScreen(SDL_Surface *screen, const Game *g)
 {
-    (void)screen;
-    (void)g;
+    SDL_Surface *ov = SDL_CreateRGBSurface(SDL_HWSURFACE, screen->w, screen->h, 32,
+                                           0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000);
+    SDL_FillRect(ov, NULL, FIGHT_OVER_OVERLAY_COLOR);
+
+    SDL_BlitSurface(ov, NULL, screen, NULL);
+    SDL_FreeSurface(ov);
+
+    SDL_Rect background = {.x = END_X, .y = END_Y, .w = END_WIDTH, .h = END_HEIGHT};
+    SDL_FillRect(screen, &background, SDL_MapRGB(screen->format, 50, 50, 50));
+    char *fight_over = g->winner == 1 ? "Victoire pour le joueur!" : "Malheureuse defaite";
+    stringRGBA(screen, (WIDTH / 2 - strlen(fight_over) * 4), END_Y + END_PADDING, fight_over, 255, 79, 79, 255);
+
+    char line[50];
+    sprintf(line, "Nombre de tours : %d", g->turn);
+    stringRGBA(screen, END_X + END_PADDING, END_Y + 45, line, 255, 255, 255, 255);
+    sprintf(line, "Degats infliges : %d", g->player_damage);
+    stringRGBA(screen, END_X + END_PADDING, END_Y + 60, line, 255, 255, 255, 255);
+    sprintf(line, "Degats recus    : %d", g->opponent_damage);
+    stringRGBA(screen, END_X + END_PADDING, END_Y + 75, line, 255, 255, 255, 255);
+
+    // TODO: put the 5 best scores when files.c is ready
+    stringRGBA(screen, END_X + END_PADDING, END_Y + 105, "Meilleurs scores :", 255, 255, 255, 255);
+    for (int i = 0; i < 5; ++i)
+    {
+        sprintf(line, "%d. ---", i + 1);
+        stringRGBA(screen, END_X + END_PADDING, END_Y + 120 + i * 15, line, 255, 255, 255, 255);
+    }
+
+    char *back = "Cliquez pour revenir au menu";
+    stringRGBA(screen, (WIDTH / 2 - strlen(back) * 4), END_Y + END_HEIGHT - 20, back, 200, 200, 200, 255);
 }

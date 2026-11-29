@@ -1,0 +1,46 @@
+# 🐙🐙🌊
+nom Kraken
+stats 124 43 41 40
+power Tentacule attaque 36
+power Encre poison 0
+power Vague attaque 43
+power Maree soin 9
+# shapes (dessinees dans l'ordre : fond -> avant, zone ~200x200, regard a droite)
+# tentacules arriere
+circle 60 114 14 95 45 125
+circle 46 126 12 95 45 125
+circle 34 140 10 95 45 125
+circle 26 154 8 95 45 125
+circle 104 132 14 95 45 125
+circle 102 150 12 95 45 125
+circle 106 166 10 95 45 125
+# tete + manteau
+circle 104 74 46 130 70 165
+circle 90 46 36 130 70 165
+# taches
+circle 70 36 7 165 105 195
+circle 86 22 5 165 105 195
+# tentacules avant
+circle 78 126 14 130 70 165
+circle 68 142 12 130 70 165
+circle 62 158 10 130 70 165
+circle 60 172 7 130 70 165
+circle 128 126 14 130 70 165
+circle 138 142 12 130 70 165
+circle 146 158 10 130 70 165
+circle 150 172 7 130 70 165
+# tentacule leve
+circle 150 106 13 130 70 165
+circle 166 98 11 130 70 165
+circle 178 86 9 130 70 165
+circle 184 72 7 130 70 165
+# yeux
+circle 108 76 11 255 240 120
+circle 136 76 10 255 240 120
+circle 111 77 5 0 0 0
+circle 139 77 5 0 0 0
+# sourcils
+line 96 62 118 68 60 20 80
+line 128 68 146 62 60 20 80
+# bec
+rect 118 100 12 8 60 20 80

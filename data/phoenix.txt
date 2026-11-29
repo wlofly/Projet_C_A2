@@ -1,0 +1,46 @@
+# 🔥🐦🔥
+nom Phenix
+stats 97 52 42 70
+power Bec attaque 30
+power Flammes attaque 43
+power Renaissance soin 12
+power Braise boost 0
+# shapes (dessinees dans l'ordre : fond -> avant, zone ~200x200, tete a droite)
+# plumes de la queue
+circle 54 142 14 220 60 20
+circle 36 156 11 240 110 20
+circle 22 170 8 255 180 40
+circle 50 166 10 240 110 20
+circle 40 184 7 255 180 40
+# aile arriere
+circle 96 60 28 190 45 20
+circle 104 34 16 190 45 20
+# pattes + serres
+rect 94 146 5 36 230 180 50
+rect 110 146 5 36 230 180 50
+rect 90 180 16 5 230 180 50
+rect 106 180 16 5 230 180 50
+# corps + ventre
+circle 100 118 34 240 100 20
+circle 110 128 22 255 190 60
+# cou + tete
+circle 134 90 16 240 100 20
+circle 148 66 18 240 100 20
+# crete
+circle 138 44 7 255 200 40
+circle 128 34 5 255 220 80
+circle 150 42 6 220 60 20
+# bec
+rect 162 62 24 8 255 210 60
+rect 162 70 14 4 220 160 30
+# oeil
+circle 154 62 4 255 255 255
+circle 155 62 2 0 0 0
+# aile avant (du corps vers la pointe)
+circle 80 96 26 220 60 20
+circle 62 72 20 220 60 20
+circle 46 50 14 240 110 20
+circle 34 32 9 255 180 40
+# nervures de l'aile
+line 84 100 36 34 255 200 60
+line 70 104 30 56 255 200 60

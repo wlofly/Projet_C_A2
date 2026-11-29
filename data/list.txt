@@ -1,2 +1,9 @@
-data/elf.txt
 data/dragon.txt
+data/elf.txt
+data/golem.txt
+data/phoenix.txt
+data/kraken.txt
+data/wolf.txt
+data/ghost.txt
+data/spider.txt
+data/unicorn.txt

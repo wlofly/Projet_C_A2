@@ -1,0 +1,47 @@
+# 🐺🐺🌕
+nom Loup
+stats 90 59 39 90
+power Griffes attaque 36
+power Morsure attaque 44
+power Repos soin 11
+power Hurlement boost 0
+# shapes (dessinees dans l'ordre : fond -> avant, zone ~200x200, tete a droite)
+# queue
+circle 38 104 14 85 92 115
+circle 24 92 11 85 92 115
+circle 14 80 7 205 205 215
+# pattes arriere-plan
+rect 64 130 12 52 55 60 80
+rect 128 130 12 52 55 60 80
+# corps
+rect 52 92 94 46 85 92 115
+circle 56 114 24 85 92 115
+circle 142 110 26 85 92 115
+# ventre + poitrail
+rect 70 128 60 10 205 205 215
+circle 152 114 13 205 205 215
+# pattes avant-plan + pieds
+rect 46 130 14 54 85 92 115
+rect 142 130 14 54 85 92 115
+rect 44 180 24 10 55 60 80
+rect 140 180 24 10 55 60 80
+# cou
+circle 152 86 20 85 92 115
+# oreilles pointues (base + pointe)
+rect 142 36 10 14 55 60 80
+rect 145 26 4 10 55 60 80
+rect 155 34 10 14 85 92 115
+rect 158 24 4 10 85 92 115
+# tete + museau + machoire
+circle 160 64 20 85 92 115
+rect 166 60 30 14 85 92 115
+rect 168 74 22 6 205 205 215
+# truffe
+circle 195 61 4 20 20 20
+# oeil + sourcil
+circle 168 58 4 255 210 0
+circle 169 58 2 0 0 0
+line 160 51 174 55 20 20 30
+# crocs
+line 176 74 178 80 255 255 255
+line 184 74 186 80 255 255 255

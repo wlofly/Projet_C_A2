@@ -1,20 +1,50 @@
-# 🧝🧝🧝🏹🌿
-nom Elfe de la nature
-stats 85 45 25 70
-power Fleche attaque 38
-power Poison poison 8
-power Soin soin 30
-power Concentration boost 0
-# shapes
-rect 75 100 50 70 40 130 60
-circle 100 70 25 240 200 170
-rect 78 44 44 12 230 210 90
-line 76 64 58 54 240 200 170
-line 124 64 142 54 240 200 170
-circle 92 68 3 30 90 200
-circle 108 68 3 30 90 200
-line 90 170 90 200 90 60 30
-line 110 170 110 200 90 60 30
-line 140 80 140 170 120 80 40
-line 140 80 125 125 220 220 220
-line 140 170 125 125 220 220 220
+# 🧝🧝🏹🌿
+nom Elfe
+stats 100 45 41 85
+power Fleche attaque 48
+power Ronces poison 0
+power Soin soin 12
+power Visee boost 0
+# shapes (dessinees dans l'ordre : fond -> avant, zone ~200x200, regard a droite)
+# cape
+rect 62 76 40 84 25 90 45
+# carquois + fleches
+rect 56 58 12 46 120 80 40
+line 59 58 54 42 230 230 230
+line 65 58 66 40 230 230 230
+# jambes + bottes
+rect 80 140 14 42 110 80 50
+rect 100 140 14 42 110 80 50
+rect 78 180 20 12 70 45 25
+rect 98 180 24 12 70 45 25
+# tunique + ceinture
+rect 74 78 46 66 45 150 70
+rect 74 118 46 8 110 70 30
+circle 100 122 4 235 200 80
+# cheveux longs (derriere la tete)
+circle 92 48 24 235 205 100
+rect 68 48 22 44 235 205 100
+# tete
+circle 102 50 20 245 205 175
+# frange
+rect 84 28 34 10 235 205 100
+# oreille pointue
+circle 86 52 5 245 205 175
+line 84 48 68 36 245 205 175
+line 84 54 68 36 245 205 175
+# oeil + bouche
+circle 112 48 3 40 120 60
+circle 113 48 1 0 0 0
+line 108 60 116 59 150 70 60
+# bras tendu + main
+rect 104 86 40 9 45 150 70
+circle 148 90 6 245 205 175
+# arc (bois) + corde
+line 150 38 166 64 120 80 40
+line 166 64 168 90 120 80 40
+line 168 90 166 116 120 80 40
+line 166 116 150 142 120 80 40
+line 150 38 150 142 240 240 240
+# fleche encochee
+line 118 90 186 90 230 230 230
+circle 187 90 3 150 150 160

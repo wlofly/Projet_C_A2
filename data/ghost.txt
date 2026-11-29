@@ -1,0 +1,45 @@
+# 👻👻👻
+nom Spectre
+stats 87 61 41 75
+power Toucher attaque 45
+power Miasme poison 0
+power Drain soin 8
+power Effroi boost 0
+# shapes (dessinees dans l'ordre : fond -> avant, zone ~200x200, regard a droite)
+# traine
+circle 60 160 16 190 190 225
+circle 42 174 11 190 190 225
+circle 28 184 7 190 190 225
+# bras arriere
+circle 58 106 12 190 190 225
+circle 44 96 9 190 190 225
+# corps + tete
+rect 64 80 76 80 230 230 248
+circle 102 76 40 230 230 248
+# bas du drap
+circle 74 160 12 230 230 248
+circle 98 164 12 230 230 248
+circle 122 160 12 230 230 248
+circle 136 150 8 230 230 248
+# ombre du cote
+rect 64 84 10 74 190 190 225
+# bras avant leve
+circle 146 108 12 230 230 248
+circle 162 98 10 230 230 248
+circle 174 86 8 230 230 248
+# griffes
+line 176 80 186 68 230 230 248
+line 180 84 192 78 230 230 248
+line 180 90 192 92 230 230 248
+# orbites + pupilles
+circle 104 68 9 35 25 70
+circle 128 68 9 35 25 70
+circle 106 68 3 150 255 170
+circle 130 68 3 150 255 170
+# bouche
+circle 118 94 8 35 25 70
+rect 112 94 13 12 35 25 70
+# feux follets
+circle 30 60 5 150 255 170
+circle 168 36 4 150 255 170
+circle 22 120 3 150 255 170
