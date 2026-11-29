@@ -48,12 +48,6 @@ typedef enum
     END
 } ScreenState;
 
-typedef enum
-{
-    EASY,
-    NORMAL,
-    HARD
-} AILevel;
 
 // display.c
 SDL_Surface *openWindow(char *windowTitle);

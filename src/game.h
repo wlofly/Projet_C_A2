@@ -22,6 +22,14 @@ typedef struct
     int power;
     EffectType effect;
 } Ability;
+
+typedef enum
+{
+    EASY,
+    NORMAL,
+    HARD
+} AILevel;
+
 typedef struct
 {
     char type; // 'c' circle, 'r' rectangle, 'l' line
@@ -51,7 +59,7 @@ typedef struct
     int finished; // 0 = ongoing, 1 = over
     int winner;   // 1 = player, 2 = opponent
 
-    int ai_level;      /* 0 easy, 1 normal, 2 hard (phase 3) */
+    AILevel ai_level;  /* 0 easy, 1 normal, 2 hard (phase 3) */
     int player_damage; /* end-of-game statistics (phase 3) */
     int opponent_damage;
 } Game;

@@ -29,8 +29,6 @@ static void add_damage_stat(Game *g, const Monster *dealer, int amount)
         g->opponent_damage += amount;
 }
 
-
-
 int fight_check_end(Game *g)
 {
     char msg[MSG_SIZE];
@@ -157,9 +155,11 @@ void end_of_turn(Game *g, Monster *m)
         loss = fight_remove_hp(m, loss);
         if (m == &g->player)
             g->opponent_damage += loss;
-        else{
-            g->player_damage += loss;}
-            snprintf(msg, sizeof(msg), "%s perd %d PV (poison)", m->name, loss);
+        else
+        {
+            g->player_damage += loss;
+        }
+        snprintf(msg, sizeof(msg), "%s perd %d PV (poison)", m->name, loss);
         snprintf(msg, sizeof(msg), "%s perd %d PV (poison)", m->name, loss);
         add_message(g, msg);
 
@@ -230,7 +230,6 @@ int ai_choice(const Monster *ai, const Monster *opponent)
     return 0;
 }
 
-
 static int ai_random(const Monster *ai)
 {
     if (ai->num_abilities <= 0)
@@ -261,16 +260,14 @@ int ai_decide(const Game *g)
 {
     switch (g->ai_level)
     {
-    case 0:
+    case EASY:
         return ai_random(&g->opponent);
-    case 2:
+    case HARD:
         return ai_hard(g);
     default:
         return ai_choice(&g->opponent, &g->player);
     }
 }
-
-
 
 void new_game(Game *g, const Monster *player, const Monster *opponent)
 {
