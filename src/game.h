@@ -54,7 +54,6 @@ typedef struct
     Monster player;
     Monster opponent;
     char messages[NUM_MESSAGES][MSG_SIZE]; /* messages[0] = most recent */
-    int messagei;
     int turn;
     int finished; // 0 = ongoing, 1 = over
     int winner;   // 1 = player, 2 = opponent

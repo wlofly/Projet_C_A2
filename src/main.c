@@ -105,16 +105,16 @@ int main(void)
 
         switch (current_screen)
         {
-        case 0:
+        case MENU:
             drawMenu(screen, ai_level);
             break;
-        case 1:
+        case MONSTER_CHOICE:
             drawMonsterChoice(screen, monsters, count);
             break;
-        case 2:
+        case FIGHT:
             drawGame(screen, &game);
             break;
-        case 3:
+        case END:
             drawGame(screen, &game);
             drawEndScreen(screen, &game);
             break;
