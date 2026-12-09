@@ -1,7 +1,7 @@
 #include "display.h"
 #include <stdio.h>
-int mouse_x = 0, mouse_y = 0;
-int shown_player_hp = 0, shown_opponent_hp = 0;
+static int mouse_x = 0, mouse_y = 0;
+static int shown_player_hp = 0, shown_opponent_hp = 0;
 SDL_Surface *openWindow(char *windowTitle)
 {
     if (SDL_Init(SDL_INIT_VIDEO) < 0)
@@ -39,7 +39,7 @@ void mouseMoved(const SDL_Event *ev)
     mouse_y = ev->motion.y;
 }
 
-void drawMenu(SDL_Surface *screen, int ai_level)
+void drawMenu(SDL_Surface *screen, AILevel ai_level)
 {
     char *levels[3] = {"Facile", "Normal", "Difficile"};
     char labels[3][40];

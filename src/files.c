@@ -8,7 +8,7 @@
 #define SAVE_SIGNATURE 2026
 #define SAVE_SLOTS 3
 
-static int text_to_effect(const char *str)
+static EffectType text_to_effect(const char *str)
 {
     if (strcmp(str, "soin") == 0)
     {

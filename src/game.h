@@ -60,8 +60,8 @@ typedef struct
     int finished; // 0 = ongoing, 1 = over
     int winner;   // 1 = player, 2 = opponent
 
-    AILevel ai_level;  /* 0 easy, 1 normal, 2 hard (phase 3) */
-    int player_damage; /* end-of-game statistics (phase 3) */
+    AILevel ai_level;
+    int player_damage; /* end-of-game statistics */
     int opponent_damage;
 } Game;
 
@@ -71,7 +71,7 @@ typedef struct
     int turns;
 } Score;
 
-// combat.c
+// fight.c
 int compute_damage(const Monster *caster, const Monster *target, int power);
 void add_message(Game *g, const char *text);
 void use_ability(Game *g, Monster *caster, Monster *target, int index);
@@ -82,7 +82,6 @@ void new_game(Game *g, const Monster *player, const Monster *opponent);
 int ai_decide(const Game *g);
 
 // files.c
-Monster test_monster(void);
 void print_monster(const Monster *m);
 int load_monster(const char *path, Monster *m);
 Monster *load_all_monsters(const char *list, int *count);

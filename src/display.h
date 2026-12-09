@@ -48,11 +48,10 @@ typedef enum
     END
 } ScreenState;
 
-
 // display.c
 SDL_Surface *openWindow(char *windowTitle);
 void mouseMoved(const SDL_Event *ev);
-void drawMenu(SDL_Surface *screen, int ai_level);
+void drawMenu(SDL_Surface *screen, AILevel ai_level);
 int menuClicked(const SDL_Event *ev);
 void drawMonsterChoice(SDL_Surface *screen, const Monster *monsters, int count);
 int monsterClicked(const SDL_Event *ev, int count);

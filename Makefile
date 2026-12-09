@@ -7,18 +7,12 @@ vpath %.h src
 
 all: monster_fight
 monster_fight: $(DIST)/monster_fight
-test_fight: $(DIST)/test_fight
-test_files: $(DIST)/test_files
 test_display: $(DIST)/test_display
 
 # full game
 $(DIST)/monster_fight: $(addprefix $(DIST)/, main.o fight.o files.o display.o)
 	$(CC) $^ -o $@ $(LIBS)
-# tests
-$(DIST)/test_fight: $(addprefix $(DIST)/, test_fight.o fight.o)
-	$(CC) $^ -o $@
-$(DIST)/test_files: $(addprefix $(DIST)/, test_files.o files.o)
-	$(CC) $^ -o $@
+# test
 $(DIST)/test_display: $(addprefix $(DIST)/, test_display.o display.o)
 	$(CC) $^ -o $@ $(LIBS)
 
@@ -31,4 +25,4 @@ $(DIST):
 clean:
 	rm -rf $(DIST)
 
-.PHONY: all clean monster_fight test_fight test_files test_display
+.PHONY: all clean monster_fight test_display

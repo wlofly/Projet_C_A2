@@ -130,7 +130,7 @@ int main(void)
             break;
         }
         SDL_UpdateRect(screen, 0, 0, 0, 0);
-        SDL_Delay(16); // 62.5FPS fine for now broski
+        SDL_Delay(16);
     }
     free(monsters);
     free(scores);

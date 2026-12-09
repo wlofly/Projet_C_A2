@@ -13,7 +13,7 @@
 
 typedef void (*EffectFn)(Game *g, Monster *caster, Monster *target, const Ability *a);
 
-int fight_remove_hp(Monster *m, int n)
+static int fight_remove_hp(Monster *m, int n)
 {
     if (n > m->hp)
         n = m->hp;
@@ -29,7 +29,7 @@ static void add_damage_stat(Game *g, const Monster *dealer, int amount)
         g->opponent_damage += amount;
 }
 
-int fight_check_end(Game *g)
+static int fight_check_end(Game *g)
 {
     char msg[MSG_SIZE];
 
@@ -107,7 +107,7 @@ static void effect_poison(Game *g, Monster *caster, Monster *target, const Abili
     char msg[MSG_SIZE];
 
     target->poison_turns = EFFECT_TURNS;
-    snprintf(msg, sizeof(msg), "%s utilise %s : poison 3 tours", caster->name, a->name);
+    snprintf(msg, sizeof(msg), "%s utilise %s : poison %d tours", caster->name, a->name, EFFECT_TURNS);
     add_message(g, msg);
 }
 
@@ -129,7 +129,7 @@ void use_ability(Game *g, Monster *caster, Monster *target, int index)
 
     if (index < 0 || index >= caster->num_abilities)
     {
-        add_message(g, "Ability invalide.");
+        add_message(g, "Capacite invalide.");
         return;
     }
     a = &caster->abilities[index];
@@ -153,13 +153,7 @@ void end_of_turn(Game *g, Monster *m)
         if (loss < 1)
             loss = 1;
         loss = fight_remove_hp(m, loss);
-        if (m == &g->player)
-            g->opponent_damage += loss;
-        else
-        {
-            g->player_damage += loss;
-        }
-        snprintf(msg, sizeof(msg), "%s perd %d PV (poison)", m->name, loss);
+        add_damage_stat(g, m == &g->player ? &g->opponent : &g->player, loss);
         snprintf(msg, sizeof(msg), "%s perd %d PV (poison)", m->name, loss);
         add_message(g, msg);
 
@@ -289,7 +283,7 @@ void new_game(Game *g, const Monster *player, const Monster *opponent)
     g->turn = 1;
     g->finished = 0;
     g->winner = 0;
-    g->ai_level = 1;
+    g->ai_level = NORMAL;
     g->player_damage = 0;
     g->opponent_damage = 0;
 
@@ -307,7 +301,7 @@ void play_turn(Game *g, int player_choice)
         return;
     if (player_choice < 0 || player_choice >= g->player.num_abilities)
     {
-        add_message(g, "Ability invalide.");
+        add_message(g, "Capacite invalide.");
         return;
     }
 
