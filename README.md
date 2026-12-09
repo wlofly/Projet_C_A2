@@ -60,12 +60,12 @@ Côté affichage, `src/display.h` définit l'enum `ScreenState` (`MENU`, `MONSTE
 | Fichier | Qui | Contenu |
 |---|---|---|
 | `src/game.h` | Les 3 | Structures et prototypes du combat et des fichiers |
-| `src/fight.c` | Étudiant 1 | Règles du combat : dégâts, effets, tours, IA |
-| `src/files.c` | Étudiant 2 | Lecture des monstres, liste dynamique, sauvegardes, scores |
-| `src/display.c` / `src/display.h` | Étudiant 3 | Fenêtre SDL, menus, dessin, barres de vie, boutons, clics |
-| `src/main.c` | E1 + E3 | Boucle du jeu : gérer les écrans, lire les clics et touches, jouer le tour, dessiner |
-| `src/test_display.c` | Étudiant 3 | Programme de test de l'affichage avec des monstres remplis à la main |
-| `Makefile`, `data/*.txt`, `README.md` | Les 3 | Compilation, monstres, documentation |
+| `src/fight.c` | Ismail | Règles du combat : dégâts, effets, tours, IA |
+| `src/files.c` | Lisa | Lecture des monstres, liste dynamique, sauvegardes, scores |
+| `src/display.c` / `src/display.h` | Yanis | Fenêtre SDL, menus, dessin, barres de vie, boutons, clics |
+| `src/main.c` | Ismail + Yanis | Boucle du jeu : gérer les écrans, lire les clics et touches, jouer le tour, dessiner |
+| `src/test_display.c` | Yanis | Programme de test de l'affichage avec des monstres remplis à la main |
+| `Makefile`, `data/*.txt`, `README.md` | Tout le monde | Compilation, monstres, documentation |
 
 ### Format d'un fichier de monstre (`data/dragon.txt`)
 
@@ -95,7 +95,7 @@ line 148 40 122 12 240 230 200
 
 Le barème de l'ESGI valorise la justification des apports individuels sur Git et dans le rapport.
 
-### Étudiant 1 : Moteur de combat (`fight.c`)
+### Ismail : Moteur de combat (`fight.c`)
 
 * `compute_damage` : formule des dégâts, avec le bonus de boost.
 * `add_message` : journal des 5 derniers messages.
@@ -105,7 +105,7 @@ Le barème de l'ESGI valorise la justification des apports individuels sur Git e
 * `play_turn` / `new_game` : ordre d'attaque selon la vitesse, détection de la victoire ou de la défaite.
 * Statistiques de dégâts infligés / reçus (poison compris), affichées en fin de combat.
 
-### Étudiant 2 : Fichiers et données (`files.c`)
+### Lisa : Fichiers et données (`files.c`)
 
 * `load_monster` : lecture d'un fichier de monstre (`fopen`, `fgets`, `sscanf`), avec des messages d'erreur clairs (numéro de ligne) pour les fichiers mal écrits.
 * `load_all_monsters` : liste de tous les monstres dans un tableau dynamique (`realloc`), libéré en fin de programme.
@@ -116,7 +116,7 @@ Le barème de l'ESGI valorise la justification des apports individuels sur Git e
 * `run_simulation` : simulateur d'équilibrage simplifié (1000 combats par paire de monstres, avec des attaques de base). Cette fonction n'est pas appelée par le jeu.
 * Création et équilibrage des 9 monstres du dossier `data/`.
 
-### Étudiant 3 : Affichage SDL 1.2 (`display.c`)
+### Yanis : Affichage SDL 1.2 (`display.c`)
 
 * `openWindow` : fenêtre 800 × 600.
 * `drawMenu` / `menuClicked` : menu principal avec le choix de la difficulté.
@@ -143,6 +143,6 @@ Le barème de l'ESGI valorise la justification des apports individuels sur Git e
 
 * **Qualité du code** : compilé avec gcc et `-Wall -Wextra`, découpé en modules clairs (`.c` / `.h`) dans `src/`.
 * **Types structurés et énumérations** : `Monster`, `Ability`, `Shape`, `Game`, `Score` ; `EffectType`, `AILevel`, `ScreenState`.
-* **Généricité** : tableau de pointeurs de fonctions pour les effets (E1) et `qsort` avec sa fonction de comparaison (E2).
+* **Généricité** : tableau de pointeurs de fonctions pour les effets (Ismail) et `qsort` avec sa fonction de comparaison (Lisa).
 * **Robustesse** : fichiers de monstres faux signalés avec un message, sauvegardes vérifiées par une signature, boucle à environ 60 images par seconde, tableaux dynamiques libérés à la fin.
 * **Note individuelle** : commits Git et défense de sa partie lors de la soutenance.
