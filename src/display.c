@@ -248,7 +248,7 @@ void drawGame(SDL_Surface *screen, const Game *g)
     drawMessages(screen, g);
     drawButtons(screen, &g->player, g);
 }
-void drawEndScreen(SDL_Surface *screen, const Game *g)
+void drawEndScreen(SDL_Surface *screen, const Game *g, const Score *scores, int num_scores)
 {
     SDL_Surface *ov = SDL_CreateRGBSurface(SDL_HWSURFACE, screen->w, screen->h, 32,
                                            0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000);
@@ -270,11 +270,13 @@ void drawEndScreen(SDL_Surface *screen, const Game *g)
     sprintf(line, "Degats recus    : %d", g->opponent_damage);
     stringRGBA(screen, END_X + END_PADDING, END_Y + 75, line, 255, 255, 255, 255);
 
-    // TODO: put the 5 best scores when files.c is ready
     stringRGBA(screen, END_X + END_PADDING, END_Y + 105, "Meilleurs scores :", 255, 255, 255, 255);
     for (int i = 0; i < 5; ++i)
     {
-        sprintf(line, "%d. ---", i + 1);
+        if (i < num_scores)
+            snprintf(line, sizeof(line), "%d. %s - %d tours", i + 1, scores[i].monster_name, scores[i].turns);
+        else
+            sprintf(line, "%d. ---", i + 1);
         stringRGBA(screen, END_X + END_PADDING, END_Y + 120 + i * 15, line, 255, 255, 255, 255);
     }
 

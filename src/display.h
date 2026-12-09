@@ -62,7 +62,7 @@ void drawButtons(SDL_Surface *screen, const Monster *m, const Game *g);
 int buttonClicked(const SDL_Event *ev);
 void drawMessages(SDL_Surface *screen, const Game *g);
 void drawGame(SDL_Surface *screen, const Game *g);
-void drawEndScreen(SDL_Surface *screen, const Game *g);
+void drawEndScreen(SDL_Surface *screen, const Game *g, const Score *scores, int num_scores);
 void resetShownHP();
 int canInteract(const Game *g);
 #endif

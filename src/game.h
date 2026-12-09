@@ -7,6 +7,8 @@
 #define MAX_SHAPES 30
 #define NUM_MESSAGES 5
 #define MSG_SIZE 100
+#define MAX_SCORE_NAME 32
+#define SCORES_FILE "scores.dat"
 
 // TYPES
 typedef enum
@@ -63,6 +65,12 @@ typedef struct
     int opponent_damage;
 } Game;
 
+typedef struct
+{
+    char monster_name[MAX_SCORE_NAME];
+    int turns;
+} Score;
+
 // combat.c
 int compute_damage(const Monster *caster, const Monster *target, int power);
 void add_message(Game *g, const char *text);
@@ -80,4 +88,10 @@ int load_monster(const char *path, Monster *m);
 Monster *load_all_monsters(const char *list, int *count);
 int save_game(const Game *g, const char *path);
 int load_game(Game *g, const char *path);
+int save_game_slot(const Game *g, int slot);
+int load_game_slot(Game *g, int slot);
+int append_score(const char *monster_name, int turns);
+Score *load_sorted_scores(const char *path, int *count);
+void print_top_scores(const Score *scores, int count, int limit);
+int run_simulation(const char *list_path);
 #endif

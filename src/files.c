@@ -467,7 +467,7 @@ static void reset_monster(Monster *m, const Monster *base)
     m->boost_turns = 0;
 }
 
-static void play_turn(Monster *attacker, Monster *defender)
+static void sim_attack(Monster *attacker, Monster *defender)
 {
     int damage = attacker->atk - (defender->def / 2);
     if (attacker->boost_turns > 0)
@@ -499,12 +499,12 @@ static int simulate_battle(const Monster *base1, const Monster *base2)
     {
         if (m1.speed >= m2.speed)
         {
-            play_turn(&m1, &m2);
+            sim_attack(&m1, &m2);
             if (m2.hp <= 0)
             {
                 return 1;
             }
-            play_turn(&m2, &m1);
+            sim_attack(&m2, &m1);
             if (m1.hp <= 0)
             {
                 return 2;
@@ -512,12 +512,12 @@ static int simulate_battle(const Monster *base1, const Monster *base2)
         }
         else
         {
-            play_turn(&m2, &m1);
+            sim_attack(&m2, &m1);
             if (m1.hp <= 0)
             {
                 return 2;
             }
-            play_turn(&m1, &m2);
+            sim_attack(&m1, &m2);
             if (m2.hp <= 0)
             {
                 return 1;

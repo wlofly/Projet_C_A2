@@ -22,6 +22,8 @@ int main(void)
     Monster *monsters = load_all_monsters("./data/list.txt", &count);
     Monster player;
     Monster opponent;
+    Score *scores = NULL;
+    int num_scores = 0;
     while (running)
     {
         while (SDL_PollEvent(&ev))
@@ -80,15 +82,16 @@ int main(void)
                 {
                     current_screen = MENU;
                 }
-                if (ev.key.keysym.sym == SDLK_s)
+                if (ev.key.keysym.sym >= SDLK_1 && ev.key.keysym.sym <= SDLK_3)
                 {
-                    save_game(&game, "game.save");
-                    add_message(&game, "Partie sauvegardee");
-                }
-                else if (ev.key.keysym.sym == SDLK_l)
-                {
-                    load_game(&game, "game.save");
-                    add_message(&game, "Partie chargee");
+                    int slot = ev.key.keysym.sym - SDLK_1 + 1;
+                    if (ev.key.keysym.mod == KMOD_LSHIFT)
+                    {
+                        if (save_game_slot(&game, slot))
+                            add_message(&game, "Partie sauvegardee");
+                    }
+                    else if (load_game_slot(&game, slot))
+                        add_message(&game, "Partie chargee");
                 }
                 else if (ev.key.keysym.sym == SDLK_n)
                 {
@@ -99,6 +102,13 @@ int main(void)
 
             if (ev.type == SDL_QUIT)
                 running = 0;
+        }
+        if (current_screen == FIGHT && game.finished)
+        {
+            if (game.winner == 1)
+                append_score(game.player.name, game.turn);
+            free(scores);
+            scores = load_sorted_scores(SCORES_FILE, &num_scores);
         }
         if (current_screen >= FIGHT)
             current_screen = game.finished ? END : FIGHT;
@@ -116,12 +126,14 @@ int main(void)
             break;
         case END:
             drawGame(screen, &game);
-            drawEndScreen(screen, &game);
+            drawEndScreen(screen, &game, scores, num_scores);
             break;
         }
         SDL_UpdateRect(screen, 0, 0, 0, 0);
         SDL_Delay(16); // 62.5FPS fine for now broski
     }
+    free(monsters);
+    free(scores);
     SDL_Quit();
     return 0;
 }
