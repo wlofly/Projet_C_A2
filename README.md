@@ -16,7 +16,8 @@ Modélisation des données (Structures C)
 2. Fonctionnalités et Répartition dans le Trinôme 
 
 Le barème d'évaluation de l'ESGI valorisant la justification des apports individuels sur Git et dans le rapport, voici une répartition claire des responsabilités :
-Étudiant 1 : Moteur de combat, IA & Calculs d'actions (Logique Métier)
+
+Ismail : Moteur de combat, IA & Calculs d'actions (Logique Métier)
 
 * Initiative et Tour de jeu : Gestion de l'ordre d'attaque déterminé par la statistique de vitesse (vit).
 * Moteur d'évaluation des capacités : Calcul des dégâts et soins en fonction de l'attaque de l'émetteur et de la défense du récepteur (Action_eval).
@@ -24,7 +25,7 @@ Le barème d'évaluation de l'ESGI valorisant la justification des apports indiv
 * Conditions de victoire/défaite : Détection de la fin du combat et réinitialisation des statistiques.
 
 
-Étudiant 2 : Parser de fichiers, Gestion de la mémoire & Extension Plugins
+Lisa : Parser de fichiers, Gestion de la mémoire & Extension Plugins
 
 * Parser de fichiers texte : Lecture et analyse (fopen, fgets, sscanf) des fichiers de configuration de personnages.
 * Format de fichier personnalisé : Extraction des blocs de caractéristiques et des instructions de dessin vectoriel (circle x, y, r rgba r,g,b,a ou line x1, y1, x2, y2).
@@ -32,7 +33,7 @@ Le barème d'évaluation de l'ESGI valorisant la justification des apports indiv
 
 
 
-Étudiant 3 : Interface Graphique SDL 1.2, Rendu & Événements
+Yanis : Interface Graphique SDL 1.2, Rendu & Événements
 
 * Affichage de la scène de combat : Rendu des barres de vie et de statistiques dynamiques (roundedBoxRGBA).
 * Interprétation du dessin vectoriel : Fonction draw_data traçant les créatures à partir des commandes lues dans le fichier.
